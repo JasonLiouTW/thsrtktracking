@@ -9,7 +9,7 @@ const renderTz=()=>{$('tlab').textContent=t('tlab',Intl.DateTimeFormat().resolve
 function renderStatus(){if(!cur)return;$('s1').className=cur.cls;$('s1').textContent=t(cur.key,...cur.a)}
 function setStatus(cls,key,...a){if(cur&&cur.cls===cls&&cur.key===key&&String(cur.a)===String(a))return;cur={cls,key,a};renderStatus()}
 function renderS2(){if(!s2i)return;const[d,a]=s2i;$('s2').textContent=t('s2',d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km',Math.round(a))}
-function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();lastLab=''}
+function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();drawChart();lastLab=''}
 function setLang(l){LANG=l;try{localStorage.setItem('hsrlang',l)}catch(e){}refreshAll()}
 
 /* ---------- 每次定位 ---------- */
@@ -26,7 +26,7 @@ function update(la,lo,accu,speed,ts){
  lastRecv=Date.now();lastIdx=q.i;
  if(cand!=null)sp=cand;
  prev={x,y,ts};
- if(v!=null)$('spd').innerHTML=Math.round(v*3.6)+'<small>km/h</small>';
+ if(v!=null){$('spd').innerHTML=Math.round(v*3.6)+'<small>km/h</small>';pushSpeed(Date.now(),v*3.6)}   // 只有有效定位才記錄到時速圖
  fix(q.ch,ts);posFix(x,y,ts);
  if(v!=null&&v>1&&Math.abs(sm.rate)>.5){const nd=sm.rate>0?1:-1;if(nd!==trainDir){trainDir=nd;renderComp()}}   // 依里程趨勢判斷方向
  const ll=[la,lo];me.setLatLng(ll);acc.setLatLng(ll).setRadius(accu||1);snap.setLatLng([q.la,q.lo]);
@@ -85,5 +85,5 @@ function wire(){
  setStatus('','st_init');refreshAll();
  const tick=()=>{$('tm').textContent=new Date().toLocaleTimeString('en-GB',{hourCycle:'h23'})};tick();setInterval(tick,1000);
  try{initTrack(await(await fetch('hsr-data.json')).json());initMap()}catch(e){console.error(e);setStatus('bad','err_load');return}
- wire();loop();setInterval(statusTick,1000);
+ wire();loop();setInterval(statusTick,1000);setInterval(drawChart,500);
  if(location.search.includes('demo')){enterDemo();setRun(true)}})();
