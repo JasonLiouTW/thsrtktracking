@@ -18,7 +18,7 @@ button{flex:1;font:inherit;font-size:15px;color:var(--ink);background:#16242F;bo
 .lab2{font-size:12px;color:var(--mute);margin:2px 0 4px}
 .note{color:var(--mute);line-height:1.45;margin-bottom:6px;font-size:12px}
 #dpanel{top:10px;left:50%;transform:translateX(-50%);width:208px}
-#cpanel{top:56px;right:10px;width:226px}
+#cpanel{top:10px;right:56px;width:226px}
 #dv{flex:2;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 /* info panel */
 #panel{background:var(--bg);border-top:1px solid var(--rule);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -33,3 +33,21 @@ button{flex:1;font:inherit;font-size:15px;color:var(--ink);background:#16242F;bo
 #s1.bad{color:var(--bad)}#s1.ok{color:var(--ok)}
 .leaflet-tooltip.k{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000}
 .leaflet-tooltip.k:before{display:none}
+/* 左上角語言／說明按鈕、說明視窗 */
+#tl{position:absolute;left:10px;top:10px;z-index:1000;display:flex;flex-direction:column;gap:6px}
+#tl button{flex:none;width:36px;height:36px;padding:0;font-size:18px;border-radius:10px;opacity:.92}
+#hpanel{top:10px;left:56px;right:56px;max-height:72%;overflow:auto;opacity:1;padding:10px 12px;line-height:1.5}
+.hhead{display:flex;justify-content:space-between;align-items:center}
+#hx{flex:none;padding:2px 10px;font-size:14px}
+#hbody h4{margin:10px 0 4px;font-size:13px;color:var(--hsr)}
+#hbody ul{margin:0;padding-left:18px}#hbody li{margin:2px 0}
+.cN{color:#5C9CFF;font-weight:700}.cS{color:#4ADE80;font-weight:700}.cW{color:#fff;font-weight:700}
+/* 軌道電路帶狀區 */
+#tcs{margin-top:3px;font-size:11px;font-variant-numeric:tabular-nums}
+.tcl{display:flex;align-items:center;gap:3px;line-height:1.4;white-space:nowrap;overflow:hidden}
+.tcl b{width:20px;color:var(--mute);font-weight:600}
+.tcl i,.tcl em{font-style:normal;padding:0 3px;border-radius:3px}
+.tcl i{color:var(--mute)}.tcl em{color:var(--ink);font-weight:700}
+/* 時速圖：x 軸切換鈕 */
+#chartwrap{position:relative}
+#cmode{position:absolute;left:26px;top:0;flex:none;font-size:10px;padding:1px 6px;border-radius:6px;opacity:.85}

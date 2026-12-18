@@ -9,7 +9,7 @@ const renderTz=()=>{$('tlab').textContent=t('tlab',Intl.DateTimeFormat().resolve
 function renderStatus(){if(!cur)return;$('s1').className=cur.cls;$('s1').textContent=t(cur.key,...cur.a)}
 function setStatus(cls,key,...a){if(cur&&cur.cls===cls&&cur.key===key&&String(cur.a)===String(a))return;cur={cls,key,a};renderStatus()}
 function renderS2(){if(!s2i)return;const[d,a]=s2i;$('s2').textContent=t('s2',d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km',Math.round(a))}
-function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();drawChart();lastLab=''}
+function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();renderModeBtn();drawChart();lastLab=''}
 function setLang(l){LANG=l;try{localStorage.setItem('hsrlang',l)}catch(e){}refreshAll()}
 
 /* ---------- 每次定位 ---------- */
@@ -26,9 +26,11 @@ function update(la,lo,accu,speed,ts){
  lastRecv=Date.now();lastIdx=q.i;
  if(cand!=null)sp=cand;
  prev={x,y,ts};
- if(v!=null){$('spd').innerHTML=Math.round(v*3.6)+'<small>km/h</small>';pushSpeed(Date.now(),v*3.6)}   // 只有有效定位才記錄到時速圖
+ if(v!=null)$('spd').innerHTML=Math.round(v*3.6)+'<small>km/h</small>';
  fix(q.ch,ts);posFix(x,y,ts);
  if(v!=null&&v>1&&Math.abs(sm.rate)>.5){const nd=sm.rate>0?1:-1;if(nd!==trainDir){trainDir=nd;renderComp()}}   // 依里程趨勢判斷方向
+ if(v!=null){const k=v*3.6,dir=k<3.6?0:trainDir,off=comp.car!=null&&trainDir!==0?trainDir*noseDist(comp.model,comp.car,trainDir):0;
+  $('spd').style.color=DIRC[dir];pushSpeed(Date.now(),k,q.ch+off,dir)}   // 時速數字與曲線依方向上色；只記錄有效定位
  const ll=[la,lo];me.setLatLng(ll);acc.setLatLng(ll).setRadius(accu||1);snap.setLatLng([q.la,q.lo]);
  if(!map.hasLayer(me)){acc.addTo(map);snap.addTo(map);me.addTo(map)}
  if(first){map.setView(ll,16);first=false}
@@ -38,6 +40,7 @@ function update(la,lo,accu,speed,ts){
 function loop(){const now=performance.now();
  if(sm.base!=null){const raw=disp(now),ok=comp.car!=null&&trainDir!==0,shown=ok?raw+trainDir*noseDist(comp.model,comp.car,trainDir):raw,s=fmt(shown);
   if(s!==lastTxt){lastTxt=s;$('mil').textContent=s}
+  if(now-lastTcT>100){lastTcT=now;renderTC(shown,trainDir)}
   const lb=comp.car==null?t('mlab'):ok?t('mlab_nose',trainDir):t('mlab_wait');
   if(lb!==lastLab){lastLab=lb;$('mlab').textContent=lb}
   if(ok){nose.setLatLng(llAt(Math.min(CH[n-1],Math.max(CH[0],shown))));if(!noseOn){nose.addTo(map);noseOn=true}}else if(noseOn){map.removeLayer(nose);noseOn=false}}
@@ -66,6 +69,7 @@ function openGoogleMap(){if(!ps.base){setStatus('bad','err_nopos');return}
 function closeComp(){$('cpanel').hidden=true;$('dpanel').style.display=''}
 function wire(){
  $('go').onclick=start;$('gmap').onclick=openGoogleMap;$('lang').onclick=()=>{const ks=Object.keys(I18N);setLang(ks[(ks.indexOf(LANG)+1)%ks.length])};
+ $('cmode').onclick=toggleChartMode;$('help').onclick=()=>{$('hpanel').hidden=!$('hpanel').hidden};$('hx').onclick=()=>{$('hpanel').hidden=true};
  $('fol').onclick=()=>{follow=!follow;renderFol();if(follow&&me.getLatLng().lat)map.panTo(me.getLatLng())};
  map.on('dragstart',()=>{follow=false;renderFol()});
  // 車廂補償
@@ -85,5 +89,6 @@ function wire(){
  setStatus('','st_init');refreshAll();
  const tick=()=>{$('tm').textContent=new Date().toLocaleTimeString('en-GB',{hourCycle:'h23'})};tick();setInterval(tick,1000);
  try{initTrack(await(await fetch('hsr-data.json')).json());initMap()}catch(e){console.error(e);setStatus('bad','err_load');return}
+ await loadTC();
  wire();loop();setInterval(statusTick,1000);setInterval(drawChart,500);
  if(location.search.includes('demo')){enterDemo();setRun(true)}})();

@@ -5,7 +5,7 @@ function initMap(){
  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
  map=L.map('map',{layers:[nlsc],zoomControl:false}).setView([24.1,120.9],8);
  L.control.layers({'NLSC':nlsc,'OpenStreetMap':osm},null,{position:'topright'}).addTo(map);
- L.control.zoom({position:'topleft'}).addTo(map);
+ L.control.zoom({position:'topright'}).addTo(map);
  let tileErr=0;nlsc.on('tileerror',()=>{if(++tileErr===6&&map.hasLayer(nlsc)){map.removeLayer(nlsc);osm.addTo(map)}});
  const pts=[];for(let i=0;i<n;i++)pts.push([LA[i],LO[i]]);
  line=L.polyline(pts,{color:'#E4661F',weight:4,opacity:.9}).addTo(map);
