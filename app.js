@@ -9,7 +9,7 @@ const renderTz=()=>{$('tlab').textContent=t('tlab',Intl.DateTimeFormat().resolve
 function renderStatus(){if(!cur)return;$('s1').className=cur.cls;$('s1').textContent=t(cur.key,...cur.a)}
 function setStatus(cls,key,...a){if(cur&&cur.cls===cls&&cur.key===key&&String(cur.a)===String(a))return;cur={cls,key,a};renderStatus()}
 function renderS2(){if(!s2i)return;const[d,a]=s2i;$('s2').textContent=t('s2',d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km',Math.round(a))}
-function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();renderModeBtn();drawChart();lastLab=''}
+function refreshAll(){applyStatic();renderTz();renderGo();renderFol();setDemoBtn();setPanel();renderComp();renderStatus();renderS2();renderChartBtns();drawChart();lastLab=''}
 function setLang(l){LANG=l;try{localStorage.setItem('hsrlang',l)}catch(e){}refreshAll()}
 
 /* ---------- 每次定位 ---------- */
@@ -69,7 +69,7 @@ function openGoogleMap(){if(!ps.base){setStatus('bad','err_nopos');return}
 function closeComp(){$('cpanel').hidden=true;$('dpanel').style.display=''}
 function wire(){
  $('go').onclick=start;$('gmap').onclick=openGoogleMap;$('lang').onclick=()=>{const ks=Object.keys(I18N);setLang(ks[(ks.indexOf(LANG)+1)%ks.length])};
- $('cmode').onclick=toggleChartMode;$('help').onclick=()=>{$('hpanel').hidden=!$('hpanel').hidden};$('hx').onclick=()=>{$('hpanel').hidden=true};
+ $('cmode').onclick=toggleChartMode;$('crng').onclick=cycleRange;$('cclr').onclick=clearChart;$('help').onclick=()=>{$('hpanel').hidden=!$('hpanel').hidden};$('hx').onclick=()=>{$('hpanel').hidden=true};
  $('fol').onclick=()=>{follow=!follow;renderFol();if(follow&&me.getLatLng().lat)map.panTo(me.getLatLng())};
  map.on('dragstart',()=>{follow=false;renderFol()});
  // 車廂補償

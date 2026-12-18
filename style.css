@@ -50,4 +50,5 @@ button{flex:1;font:inherit;font-size:15px;color:var(--ink);background:#16242F;bo
 .tcl i{color:var(--mute)}.tcl em{color:var(--ink);font-weight:700}
 /* 時速圖：x 軸切換鈕 */
 #chartwrap{position:relative}
-#cmode{position:absolute;left:26px;top:0;flex:none;font-size:10px;padding:1px 6px;border-radius:6px;opacity:.85}
+#cbar{display:flex;gap:6px;margin-top:8px}
+#cbar button{flex:1;font-size:12px;padding:5px 4px;border-radius:8px}

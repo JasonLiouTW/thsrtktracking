@@ -10,7 +10,7 @@ zh:{title:'高鐵里程定位',spd:'時速',mlab:'現在里程',tlab:z=>'本地�
  ci_wait:(m,c)=>'已選 '+m+' '+c+' 車（車廂中央）。等待依里程變化判斷行駛方向。',
  ci_dir:(m,c,d,o)=>m+' '+c+' 車中央，往'+(d>0?'南，車鼻為 1 車前端':'北，車鼻為 12 車前端')+'，里程補償 '+o+' m',
  mlab_nose:d=>'車鼻里程（'+(d>0?'往南':'往北')+'）',mlab_wait:'現在里程（判斷行駛方向中）',
- ax_time:'時間',ax_mile:'里程',help_title:'使用說明',help_body:`<h4>儀表板</h4><ul>
+ ax_time:'時間',ax_mile:'里程',rng_label:'範圍',rng_max:'最大',rng_min:m=>m+' 分',clr:'清空圖表',help_title:'使用說明',help_body:`<h4>儀表板</h4><ul>
 <li><b>時速</b>：<span class="cN">藍色＝往北</span>、<span class="cS">綠色＝往南</span>、<span class="cW">白色＝停止</span>（低於約 3.6 km/h）。方向依里程增減自動判斷。</li>
 <li><b>里程</b>：未選車廂時是手機位置的里程；選了車廂補償後是行駛方向「車鼻」的里程。</li>
 <li><b>軌道電路</b>：依車鼻里程查詢，W0、E0 兩條軌道同時顯示（GPS 不夠精確）。中間亮色是目前所在，左為後方、右為前方，底色表示已通過的比例。</li>
@@ -22,12 +22,12 @@ zh:{title:'高鐵里程定位',spd:'時速',mlab:'現在里程',tlab:z=>'本地�
 <li><b>Google Map</b>：在 Google 地圖開啟目前位置。</li>
 <li><b>Demo Run</b>：沒有 GPS 時模擬行駛。可選方向、車速（5～315 km/h），點地圖中心線選起點，再按「開始／暫停」。</li></ul>
 <h4>時速圖</h4><ul>
-<li>x 軸預設是時間（最近 5 分鐘），按圖上的 ⇄ 可切換成里程。</li>
+<li>畫面最下方有三個圖表按鈕：<b>⇄</b> 切換 x 軸為時間或里程；<b>範圍</b> 循環切換（時間：5／15／30／60 分／最大；里程：5／10／50／100 km／最大，指最近行駛的距離）；<b>清空圖表</b> 清除已記錄的資料。</li>
 <li>線色與時速數字相同：<span class="cN">藍＝往北</span>、<span class="cS">綠＝往南</span>、<span class="cW">白＝停止</span>。</li>
 <li>只記錄有效定位，無效或中斷的時段會斷線。y 軸上限自動調整（100／200／350 km/h）。</li></ul>
 <h4>定位無效</h4><ul><li>偏離中心線超過 200 m，或速度超過 350 km/h，視為無效定位，時速與里程維持上一次有效的狀態。</li></ul>
 <h4>其他</h4><ul><li>左上角的旗幟可切換語言：🇹🇼 中文、🇯🇵 日本語、🇬🇧 English。</li></ul>`,
- chart_back:'5 分前',chart_now:'現在',st_init:'尚未開始',st_ok:'GPS 正常',st_lost:s=>'GPS 訊號中斷 '+s+' 秒，維持上次有效資料',st_demo:'模擬模式',st_demo_paused:'模擬模式（已暫停）',
+ chart_back:m=>m+' 分前',chart_now:'現在',st_init:'尚未開始',st_ok:'GPS 正常',st_lost:s=>'GPS 訊號中斷 '+s+' 秒，維持上次有效資料',st_demo:'模擬模式',st_demo_paused:'模擬模式（已暫停）',
  bad_off:d=>'定位無效：偏離中心線 '+d+' m，維持上次有效資料',bad_speed:v=>'定位無效：速度 '+v+' km/h，維持上次有效資料',
  s2:(d,a)=>'距中心線 '+d+'　誤差 ±'+a+' m',
  err_perm:'定位權限被拒絕，請在瀏覽器設定允許位置',err_pos:'無法取得位置',err_nosupport:'此瀏覽器不支援定位',
@@ -42,7 +42,7 @@ ja:{title:'台湾高鉄 キロ程測位',spd:'速度',mlab:'現在キロ程',tla
  ci_wait:(m,c)=>'選択中：'+m+' '+c+'号車（車両中央）。キロ程の変化から進行方向を判定中です。',
  ci_dir:(m,c,d,o)=>m+' '+c+'号車中央、'+(d>0?'南行（先頭は1号車の前端）':'北行（先頭は12号車の前端）')+'、キロ程補正 '+o+' m',
  mlab_nose:d=>'先頭キロ程（'+(d>0?'南行':'北行')+'）',mlab_wait:'現在キロ程（進行方向を判定中）',
- ax_time:'時間',ax_mile:'キロ程',help_title:'使い方',help_body:`<h4>ダッシュボード</h4><ul>
+ ax_time:'時間',ax_mile:'キロ程',rng_label:'範囲',rng_max:'最大',rng_min:m=>m+'分',clr:'グラフ消去',help_title:'使い方',help_body:`<h4>ダッシュボード</h4><ul>
 <li><b>速度</b>：<span class="cN">青＝北行</span>、<span class="cS">緑＝南行</span>、<span class="cW">白＝停止</span>（約 3.6 km/h 未満）。進行方向はキロ程の増減から自動判定します。</li>
 <li><b>キロ程</b>：車両未選択のときは端末位置のキロ程、車両補正を選ぶと進行方向の「先頭」のキロ程を表示します。</li>
 <li><b>軌道回路</b>：先頭キロ程で検索し、W0・E0 の 2 線を同時に表示します（GPS の精度が十分でないため）。中央の明るい枠が現在の回路、左が後方、右が前方で、背景の塗りは通過した割合です。</li>
@@ -54,12 +54,12 @@ ja:{title:'台湾高鉄 キロ程測位',spd:'速度',mlab:'現在キロ程',tla
 <li><b>Google マップ</b>：現在位置を Google マップで開きます。</li>
 <li><b>デモ走行</b>：GPS がなくても走行を模擬します。方向・速度（5～315 km/h）を選び、地図上の中心線をタップして開始地点を決め、「開始／一時停止」を押します。</li></ul>
 <h4>速度グラフ</h4><ul>
-<li>横軸は初期設定で時間（直近 5 分）。グラフ上の ⇄ でキロ程に切り替えられます。</li>
+<li>画面の一番下にグラフ用ボタンが 3 つあります：<b>⇄</b> 横軸を時間／キロ程に切り替え、<b>範囲</b> を押すたびに切り替え（時間：5／15／30／60 分／最大、キロ程：5／10／50／100 km／最大。直近に走行した距離）、<b>グラフ消去</b> で記録したデータを消去します。</li>
 <li>線の色は速度表示と同じです：<span class="cN">青＝北行</span>、<span class="cS">緑＝南行</span>、<span class="cW">白＝停止</span>。</li>
 <li>有効な測位だけを記録し、無効・途絶の区間は線が途切れます。縦軸の上限は自動調整（100／200／350 km/h）。</li></ul>
 <h4>測位が無効になる条件</h4><ul><li>中心線から 200 m 以上離れた場合、または速度が 350 km/h を超えた場合は無効とし、速度とキロ程は直前の有効な状態を保ちます。</li></ul>
 <h4>その他</h4><ul><li>左上の国旗で言語を切り替えます：🇹🇼 中文、🇯🇵 日本語、🇬🇧 English。</li></ul>`,
- chart_back:'5分前',chart_now:'現在',st_init:'未開始',st_ok:'GPS 正常',st_lost:s=>'GPS信号途絶 '+s+' 秒、直前の有効データを維持',st_demo:'デモモード',st_demo_paused:'デモモード（一時停止中）',
+ chart_back:m=>m+'分前',chart_now:'現在',st_init:'未開始',st_ok:'GPS 正常',st_lost:s=>'GPS信号途絶 '+s+' 秒、直前の有効データを維持',st_demo:'デモモード',st_demo_paused:'デモモード（一時停止中）',
  bad_off:d=>'測位無効：中心線から '+d+' m 離れています。直前の有効データを維持',bad_speed:v=>'測位無効：速度 '+v+' km/h。直前の有効データを維持',
  s2:(d,a)=>'中心線まで '+d+'　誤差 ±'+a+' m',
  err_perm:'位置情報の許可が拒否されました。ブラウザの設定で許可してください',err_pos:'位置を取得できません',err_nosupport:'このブラウザは位置情報に対応していません',
@@ -74,7 +74,7 @@ en:{title:'Taiwan HSR Mileage Locator',spd:'Speed',mlab:'Mileage',tlab:z=>'Local
  ci_wait:(m,c)=>'Selected '+m+' car '+c+' (car center). Waiting to detect direction from the mileage trend.',
  ci_dir:(m,c,d,o)=>m+' car '+c+' center, '+(d>0?'southbound, nose is the front of car 1':'northbound, nose is the front of car 12')+', mileage offset '+o+' m',
  mlab_nose:d=>'Nose mileage ('+(d>0?'southbound':'northbound')+')',mlab_wait:'Mileage (detecting direction…)',
- ax_time:'Time',ax_mile:'Mileage',help_title:'How to use',help_body:`<h4>Dashboard</h4><ul>
+ ax_time:'Time',ax_mile:'Mileage',rng_label:'Range',rng_max:'Max',rng_min:m=>m+' min',clr:'Clear chart',help_title:'How to use',help_body:`<h4>Dashboard</h4><ul>
 <li><b>Speed</b>: <span class="cN">blue = northbound</span>, <span class="cS">green = southbound</span>, <span class="cW">white = stopped</span> (below about 3.6 km/h). Direction is detected automatically from the mileage trend.</li>
 <li><b>Mileage</b>: the device position when no car is selected; with car offset on, the mileage of the train nose in the direction of travel.</li>
 <li><b>Track circuit</b>: looked up from the nose mileage; both W0 and E0 are shown because GPS is not precise enough. The highlighted one in the middle is the current circuit, with the one behind on the left and the one ahead on the right. The fill shows how far you have passed through it.</li>
@@ -86,12 +86,12 @@ en:{title:'Taiwan HSR Mileage Locator',spd:'Speed',mlab:'Mileage',tlab:z=>'Local
 <li><b>Google Map</b>: open the current position in Google Maps.</li>
 <li><b>Demo Run</b>: simulate a run without GPS. Pick the direction and speed (5–315 km/h), tap the center line on the map to choose the start point, then press Start / Pause.</li></ul>
 <h4>Speed chart</h4><ul>
-<li>The x-axis is time (last 5 minutes) by default; tap ⇄ on the chart to switch to mileage.</li>
+<li>Three chart buttons sit at the very bottom: <b>⇄</b> switches the x-axis between time and mileage; <b>Range</b> cycles the span (time: 5 / 15 / 30 / 60 min / Max; mileage: 5 / 10 / 50 / 100 km / Max, meaning the most recent distance traveled); <b>Clear chart</b> erases the recorded data.</li>
 <li>Line colors match the speed number: <span class="cN">blue = northbound</span>, <span class="cS">green = southbound</span>, <span class="cW">white = stopped</span>.</li>
 <li>Only valid fixes are recorded; invalid or lost periods leave a gap. The y-axis top adjusts automatically (100 / 200 / 350 km/h).</li></ul>
 <h4>Invalid fixes</h4><ul><li>A fix more than 200 m from the center line, or faster than 350 km/h, is treated as invalid, and speed and mileage keep the last valid state.</li></ul>
 <h4>Other</h4><ul><li>The flag at the top left switches the language: 🇹🇼 中文, 🇯🇵 日本語, 🇬🇧 English.</li></ul>`,
- chart_back:'5 min ago',chart_now:'now',st_init:'Not started',st_ok:'GPS OK',st_lost:s=>'GPS signal lost for '+s+' s; holding last valid data',st_demo:'Demo mode',st_demo_paused:'Demo mode (paused)',
+ chart_back:m=>m+' min ago',chart_now:'now',st_init:'Not started',st_ok:'GPS OK',st_lost:s=>'GPS signal lost for '+s+' s; holding last valid data',st_demo:'Demo mode',st_demo_paused:'Demo mode (paused)',
  bad_off:d=>'Invalid fix: '+d+' m from the center line; holding last valid data',bad_speed:v=>'Invalid fix: speed '+v+' km/h; holding last valid data',
  s2:(d,a)=>'Off center line '+d+'  accuracy ±'+a+' m',
  err_perm:'Location permission denied. Please allow location in the browser settings.',err_pos:'Unable to get position',err_nosupport:'This browser does not support geolocation',
